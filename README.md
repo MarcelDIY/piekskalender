@@ -2,6 +2,20 @@
 
 Wann war's zuletzt, und wo? Piekskalender merkt es sich: Tagebuch und Erinnerung für regelmäßige Injektionen, für Android. Kostenlos, ohne Konto, die Daten bleiben auf dem Handy.
 
+<p align="center">
+  <img src="docs/bilder/heute.png" width="250" alt="Startseite Heute: Injektion heute fällig, darunter die Stelle laut deinem Plan mit kleiner Körperkarte, der Knopf Gespritzt, die Bilanz der letzten 30 Tage und der Vorrat.">
+  <img src="docs/bilder/koerperkarte.png" width="250" alt="Körperkarte, Vorderseite: Bauch und Oberschenkel mit je sechs nummerierten Stellen, eingefärbt nach der Zeit seit der letzten Injektion, darunter die Legende.">
+  <img src="docs/bilder/verlauf.png" width="250" alt="Verlauf: Monatskalender mit eingetragenen und geplanten Tagen, der Knopf PDF für die Praxis und die Liste der Einträge.">
+</p>
+<p align="center"><sub>Entwurfsansicht mit Beispieldaten, kann leicht von der App abweichen.</sub></p>
+
+<p align="center">
+  <a href="https://github.com/MarcelDIY/piekskalender/releases"><img src="docs/bilder/knopf-apk.svg" height="52" alt="APK herunterladen"></a>
+  <a href="#updates-mit-obtainium"><img src="docs/bilder/knopf-obtainium.svg" height="52" alt="Updates mit Obtainium"></a>
+</p>
+
+<p align="center">Kein Konto. Keine Werbung. Daten bleiben auf dem Handy.</p>
+
 Kein Play Store, Installation per APK, siehe [unten](#installieren).
 
 ## Kennst du das?
@@ -9,6 +23,8 @@ Kein Play Store, Installation per APK, siehe [unten](#installieren).
 War das gestern oder vorgestern? Wo war ich zuletzt? Die Packung ist leer, und es ist Freitagabend.
 
 Piekskalender merkt sich das für dich. Mit eingeschaltetem Plan sind es zwei Tipps: „Gespritzt“, dann „Speichern“. Ohne Plan wählst du die Stelle dazu selbst. Die nächste Erinnerung stellt sich von selbst.
+
+<p align="center"><img src="docs/bilder/eintragen.gif" width="250" alt="Eintragen in zwei Tipps: Auf der Startseite Gespritzt antippen, im Blatt Injektion eintragen auf Speichern tippen, danach zeigt die Startseite Erledigt und die nächste Injektion."></p>
 
 ## Was die App macht
 

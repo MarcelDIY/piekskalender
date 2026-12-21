@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="52" viewBox="0 0 248 52" role="img" aria-label="APK herunterladen">
+  <rect width="248" height="52" rx="26" fill="#8FCBFF"/>
+  <g fill="none" stroke="#00294A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 14)">
+    <path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>
+  </g>
+  <text x="56" y="32.5" fill="#00294A" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" textLength="168" lengthAdjust="spacingAndGlyphs">APK herunterladen</text>
+</svg>
