@@ -1,0 +1,57 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie beschrieben.
+title: "Fehler: "
+labels: ["fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bitte keine Gesundheitsdaten posten.** Keine Exporte (PDF, CSV, JSON), keine Screenshots mit deinen eigenen Einträgen, keinen Medikamentennamen und keine Angaben zu deiner Gesundheit. Issues sind öffentlich und für alle sichtbar.
+
+        Dies ist ein Hobby-Projekt ohne Support-Zusage. Medizinische Fragen kann und darf hier niemand beantworten, dafür ist deine Arztpraxis da.
+  - type: input
+    id: version
+    attributes:
+      label: App-Version
+      description: Steht in den Einstellungen ganz unten.
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android-Version
+      placeholder: "z. B. Android 15"
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät
+      placeholder: "Hersteller und Modell"
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Was hast du gemacht?
+      description: Schritt für Schritt, so dass man es nachstellen kann. Bitte mit erfundenen Beispielwerten statt deiner echten Einträge.
+      placeholder: |
+        1. Einstellungen geöffnet
+        2. Rhythmus auf „Alle 3 Tage“ gestellt
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet, und was ist passiert?
+    validations:
+      required: true
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine Gesundheitsdaten, Exporte oder Screenshots mit eigenen Einträgen angehängt.
+          required: true

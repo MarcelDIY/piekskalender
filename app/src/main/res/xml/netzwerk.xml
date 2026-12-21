@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Das Ziel gibt der Nutzer selbst ein (eigenes NAS). HTTPS ist Standard; http ist mit Warnhinweis erlaubt.
+     Vertraut werden nur System-Zertifikaten. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
