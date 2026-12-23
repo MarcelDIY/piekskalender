@@ -64,16 +64,16 @@ Mehr dazu steht in [docs/datenschutz.md](docs/datenschutz.md).
 
 Piekskalender läuft ab Android 10. Es gibt die App nicht im Play Store, sondern als APK-Datei unter [Releases](../../releases).
 
-1. Lade die Datei `piekskalender-<version>.apk` aus dem neuesten Release herunter.
-2. Öffne sie auf dem Handy. Android fragt einmal, ob der Browser oder die Dateien-App Apps installieren darf. Erlaube das für diese eine Installation.
-3. Prüfe vor dem ersten Start die Signatur, wie in [docs/signatur.md](docs/signatur.md) beschrieben.
+1. Lade die Datei `piekskalender-<version>.apk` aus dem neuesten Release herunter. Sie landet im Ordner „Download“, schneller geht es über die Benachrichtigung zum fertigen Download.
+2. Tippe auf die Benachrichtigung oder öffne die Datei im Ordner „Download“. Android fragt einmal nach „Unbekannte Apps installieren“. Erlaube das für den Browser (oder die Dateien-App, mit der du die Datei öffnest).
+3. Prüfe vor dem ersten Start die Signatur, wie in [docs/signatur.md](docs/signatur.md) beschrieben. Das ist freiwillig, aber empfohlen.
 
 ### Updates mit Obtainium
 
 [Obtainium](https://github.com/ImranR98/Obtainium) holt neue Versionen direkt aus den Releases dieses Projekts.
 
 1. Installiere Obtainium.
-2. Tippe auf „App hinzufügen“ und trag die Adresse dieser Projektseite ein (die Adresse, die gerade oben in deinem Browser steht).
+2. Tippe auf „App hinzufügen“ und trag die Adresse dieser Projektseite ein: `https://github.com/MarcelDIY/piekskalender`
 3. Tippe auf „Hinzufügen“ und dann auf „Installieren“.
 
 Android installiert ein Update nur, wenn es mit demselben Schlüssel signiert ist wie die installierte App. Die erste Installation prüfst du am besten selbst, siehe [docs/signatur.md](docs/signatur.md).
