@@ -49,6 +49,7 @@ private object Schluessel {
     val VORSCHLAG = booleanPreferencesKey(Speicher.VORSCHLAG)
     val REIHENFOLGE = stringPreferencesKey(Speicher.REIHENFOLGE)
     val PACKUNGEN = stringPreferencesKey(Speicher.PACKUNGEN)
+    val AUSGESETZT = stringPreferencesKey(Speicher.AUSGESETZT)
 }
 
 /** Lesen über [Speicher] (reines Kotlin, mit Unit-Tests für das Update von 0.1.x). */
@@ -128,6 +129,9 @@ class Repository(context: Context) {
     suspend fun setzeVorschlag(an: Boolean) = store.edit { it[Schluessel.VORSCHLAG] = an }
     suspend fun setzeReihenfolge(l: List<String>) = store.edit { it[Schluessel.REIHENFOLGE] = Speicher.reihenfolgeText(l) }
     suspend fun setzePackungsgroessen(l: List<Int>) = store.edit { it[Schluessel.PACKUNGEN] = Speicher.packungenText(l) }
+    /** „Heute nicht mehr erinnern“: Tag merken bzw. Schlüssel löschen. */
+    suspend fun setzeAusgesetzt(tag: LocalDate) = store.edit { it[Schluessel.AUSGESETZT] = tag.toString() }
+    suspend fun loescheAusgesetzt() = store.edit { it.remove(Schluessel.AUSGESETZT) }
 
     /** Ersteinrichtung: schreibt alle neuen Einstellungen ausdrücklich (neue Installationen ohne Packungsgrößen-Vorgabe). */
     suspend fun einrichtungAbschliessen(anker: LocalDate, uhrzeit: LocalTime, medikament: String, tage: Int, vorschlagAn: Boolean) = store.edit {

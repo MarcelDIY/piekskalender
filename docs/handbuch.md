@@ -79,7 +79,8 @@ Die Erinnerung kommt am fälligen Tag zur eingestellten Uhrzeit. Ist noch kein E
 
 - **Gespritzt** öffnet direkt das Eintragen.
 - **In 30 Min. erinnern** schiebt die Erinnerung um eine halbe Stunde.
-- **Vorab-Erinnerung** kommt auf Wunsch 30 Minuten vorher.
+- **Heute nicht mehr erinnern** (ab Version 0.2.1) stellt die Erinnerungen für den Rest des Tages ab. Morgen kommt sie zur gewohnten Uhrzeit wieder.
+- **Vorab-Erinnerung** kommt auf Wunsch 30 Minuten vorher. Auch sie hat „Heute nicht mehr erinnern“.
 
 Der Titel ist „Injektion fällig“. Trägst du in den Einstellungen einen Medikamentennamen ein und schaltest „Name in der Erinnerung zeigen“ ein, lautet er „Injektion fällig:“ und dann dein Eintrag. Auf dem Sperrbildschirm steht nur der App-Name.
 
@@ -89,7 +90,7 @@ Auf der Startseite zeigt eine Ampel, ob alles bereit ist: Benachrichtigungen, ex
 
 Zum Ausprobieren tippst du in den Einstellungen ganz unten sieben Mal auf die Versionsnummer. Das schaltet den Test nur frei, die App meldet „Test-Funktionen freigeschaltet“. Scroll danach ganz nach unten und tipp auf den neuen Knopf „Test-Erinnerung in 1 Minute“. Kommt nach einer Minute nichts, prüf bei Samsung den Akku-Hinweis aus [Kapitel 1](#1-erste-schritte): Piekskalender darf nicht unter „Schlafende Apps“ oder „Apps im Tiefschlaf“ stehen. Prüf außerdem, ob das Handy auf lautlos steht oder „Nicht stören“ an ist.
 
-**Heute nicht?** Willst oder kannst du heute nicht spritzen, trag nichts ein und wisch die Erinnerung weg. Sie kommt morgen zur gleichen Uhrzeit wieder. Der nächste Termin rechnet ab dem Tag, an dem du einträgst, und der Plan geht mit dem nächsten Bereich der Reihe nach weiter. Spritzt du einen Tag später, zählt das in der Statistik nicht als Lücke. Eine Lücke zählt erst, wenn ein ganzer Termin ausfällt, bei „Jeden Tag“ also schon bei einem ausgelassenen Tag. Im Voraus eintragen geht nicht, ein Datum in der Zukunft speichert die App nicht. Was medizinisch gilt, wenn eine Injektion ausfällt, steht in der Packungsbeilage oder sagt dir deine Ärztin oder dein Arzt.
+**Heute nicht?** Willst oder kannst du heute nicht spritzen, trag nichts ein und wisch die Erinnerung weg. Sie kommt morgen zur gleichen Uhrzeit wieder. Ab Version 0.2.1 gibt es dafür auch den Knopf „Heute nicht mehr erinnern“, in der Erinnerung, in der Vorab-Erinnerung und auf der Startseite unter „Gespritzt“. Er stellt nur die Erinnerungen für heute ab, auch „In 30 Min. erinnern“ und die Vorab-Erinnerung. Fälligkeit, Kalender, Vorrat und Statistik bleiben, wie sie sind. Auf der Startseite steht danach „Heute keine Erinnerung mehr“ mit „Rückgängig“. Rückgängig geht nur am selben Tag. Ist die Uhrzeit dann schon vorbei, kommt die Erinnerung erst morgen wieder. Trägst du heute doch noch ein, verschwindet der Knopf. Der nächste Termin rechnet ab dem Tag, an dem du einträgst, und der Plan geht mit dem nächsten Bereich der Reihe nach weiter. Spritzt du einen Tag später, zählt das in der Statistik nicht als Lücke. Eine Lücke zählt erst, wenn ein ganzer Termin ausfällt, bei „Jeden Tag“ also schon bei einem ausgelassenen Tag. Im Voraus eintragen geht nicht, ein Datum in der Zukunft speichert die App nicht. Was medizinisch gilt, wenn eine Injektion ausfällt, steht in der Packungsbeilage oder sagt dir deine Ärztin oder dein Arzt.
 
 ## 5. Verlauf und Kalender
 

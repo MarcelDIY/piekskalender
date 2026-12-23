@@ -258,7 +258,11 @@ fun ChipKlein(text: String, warn: Boolean = false) {
     )
 }
 
-/** Systemeinstellung öffnen; fehlt die Seite auf dem Gerät, passiert nichts. */
+/** Systemeinstellung öffnen; fehlt die Seite auf dem Gerät, kurzer Hinweis statt Absturz. */
 fun starte(ctx: android.content.Context, intent: android.content.Intent) {
-    try { ctx.startActivity(intent) } catch (_: android.content.ActivityNotFoundException) { }
+    try {
+        ctx.startActivity(intent)
+    } catch (_: android.content.ActivityNotFoundException) {
+        android.widget.Toast.makeText(ctx, "Diese Einstellung gibt es auf diesem Gerät nicht.", android.widget.Toast.LENGTH_SHORT).show()
+    }
 }

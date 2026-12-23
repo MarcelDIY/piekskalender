@@ -134,7 +134,7 @@ fun MediOberflaeche(vm: MainViewModel, bestaetigenAnfrage: MutableState<Boolean>
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (tab) {
-                Tab.HEUTE -> HeuteSeite(stand, heute, naechste, nav)
+                Tab.HEUTE -> HeuteSeite(stand, heute, naechste, nav, { vm.heuteNichtErinnern(it) }, { vm.heuteNichtZurueck() })
                 Tab.KARTE -> KarteSeite(stand, heute, nav)
                 Tab.VERLAUF -> VerlaufSeite(stand, heute, nav)
                 Tab.EINST -> EinstellungenSeite(stand, vm, nav)

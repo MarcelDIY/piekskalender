@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen je Version. Die Versionsnummern folgen dem Schema Hauptversion.Nebenversion.Korrektur.
 
+## 0.2.1 (Dezember 2026)
+
+- Neu: „Heute nicht mehr erinnern“ in der Erinnerung, in der Vorab-Erinnerung und auf der Startseite. Stellt die Erinnerungen für den Rest des Tages ab, am selben Tag rückgängig zu machen. Fälligkeit, Kalender, Vorrat und Statistik ändern sich dadurch nicht.
+- Fehlt auf einem Handy eine Systemeinstellung, die die Ampel öffnen will, zeigt die App einen kurzen Hinweis statt nichts zu tun.
+
 ## 0.2.0 (Dezember 2026)
 
 Erste öffentliche Version.

@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import de.marceldiy.meditagebuch.data.Datenstand
 import de.marceldiy.meditagebuch.domain.Bereiche
 import de.marceldiy.meditagebuch.domain.Geometrie
+import de.marceldiy.meditagebuch.domain.HeuteNicht
 import de.marceldiy.meditagebuch.domain.Nachtragen
 import de.marceldiy.meditagebuch.domain.Rhythmus
 import de.marceldiy.meditagebuch.domain.Rotation
@@ -68,7 +69,10 @@ fun kachelInfo(stand: Datenstand, heute: LocalDate): KachelInfo {
 }
 
 @Composable
-fun HeuteSeite(stand: Datenstand, heute: LocalDate, naechste: ZonedDateTime?, nav: Navigation) {
+fun HeuteSeite(
+    stand: Datenstand, heute: LocalDate, naechste: ZonedDateTime?, nav: Navigation,
+    heuteNicht: (LocalDate) -> Unit = {}, heuteNichtZurueck: () -> Unit = {},
+) {
     val status = Rhythmus.status(stand.eintraege, stand.einst.anker, heute, stand.tage)
     val plan = stand.einst.vorschlagAn
     val v = stand.vorschlag()
@@ -129,6 +133,18 @@ fun HeuteSeite(stand: Datenstand, heute: LocalDate, naechste: ZonedDateTime?, na
                 if (plan) VorschlagKarte(stand, heute, v, "Nächste Stelle laut deinem Plan", v?.let { grundText(stand, it.bereich, heute) }, nav)
                 else ZuletztKarte(stand, heute)
                 BtnGross("Gespritzt", Ikone.SPRITZE, { nav.oeffne(Blatt.Bestaetigen()) })
+                // Nur bei fällig/überfällig ohne Eintrag; neutral, keine Empfehlung
+                if (HeuteNicht.knopfZeigen(status)) {
+                    if (HeuteNicht.aktiv(stand.einst.ausgesetztAm, heute)) {
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Farben.surface).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("Heute keine Erinnerung mehr", Modifier.weight(1f), fontSize = 14.sp)
+                            BtnText("Rückgängig", heuteNichtZurueck)
+                        }
+                    } else BtnText(Erinnerung.HEUTE_NICHT_TEXT, { heuteNicht(heute) })
+                }
             }
         }
     }

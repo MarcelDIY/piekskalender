@@ -78,10 +78,13 @@ object Rhythmus {
      * Nächste Alarme ab jetzt (nur der nächste Zyklus; nach jedem Auslösen wird neu geplant).
      * Haupt-Erinnerung am Fälligkeitstag zur Uhrzeit; ist sie heute schon vorbei und noch kein Eintrag da,
      * kommt sie täglich wieder. Gerechnet als Ortszeit in der Zone von [jetzt] (Zeitumstellung!).
+     * „Heute nicht mehr erinnern“ ([Einstellungen.ausgesetztAm] == heute, kein Eintrag heute): frühestens ab morgen.
      */
     fun naechsteAlarme(jetzt: ZonedDateTime, eintraege: List<Eintrag>, einst: Einstellungen): List<Alarm> {
         val heute = jetzt.toLocalDate()
         var tag = naechsterTag(eintraege, einst.anker, heute, einst.rhythmusTage) ?: return emptyList()
+        val heuteGesperrt = HeuteNicht.aktiv(einst.ausgesetztAm, heute) && eintraege.none { it.datum == heute }
+        if (heuteGesperrt && !tag.isAfter(heute)) tag = heute.plusDays(1)
         var haupt = ZonedDateTime.of(tag, einst.uhrzeit, jetzt.zone)
         while (!haupt.isAfter(jetzt)) {
             tag = tag.plusDays(1)
@@ -90,7 +93,7 @@ object Rhythmus {
         val alarme = mutableListOf<Alarm>()
         if (einst.vorab) {
             val vorab = haupt.minus(Duration.ofMinutes(Einstellungen.VORAB_MINUTEN))
-            if (vorab.isAfter(jetzt)) alarme.add(Alarm(AlarmTyp.VORAB, vorab))
+            if (vorab.isAfter(jetzt) && !(heuteGesperrt && vorab.toLocalDate() == heute)) alarme.add(Alarm(AlarmTyp.VORAB, vorab))
         }
         alarme.add(Alarm(AlarmTyp.HAUPT, haupt))
         return alarme

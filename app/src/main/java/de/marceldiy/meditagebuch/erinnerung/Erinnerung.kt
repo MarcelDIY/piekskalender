@@ -21,6 +21,7 @@ import de.marceldiy.meditagebuch.data.Repository
 import de.marceldiy.meditagebuch.domain.AlarmTyp
 import de.marceldiy.meditagebuch.domain.Bereiche
 import de.marceldiy.meditagebuch.domain.Einstellungen
+import de.marceldiy.meditagebuch.domain.HeuteNicht
 import de.marceldiy.meditagebuch.domain.Rhythmus
 import de.marceldiy.meditagebuch.domain.Marke
 import de.marceldiy.meditagebuch.domain.Texte
@@ -40,6 +41,11 @@ object Erinnerung {
     const val AKTION_ALARM = "de.marceldiy.meditagebuch.ALARM"
     const val AKTION_SPAETER = "de.marceldiy.meditagebuch.SPAETER"
     const val AKTION_VERSTANDEN = "de.marceldiy.meditagebuch.VERSTANDEN"
+    const val AKTION_HEUTE_NICHT = "de.marceldiy.meditagebuch.HEUTE_NICHT"
+    const val HEUTE_NICHT_TEXT = "Heute nicht mehr erinnern"
+    /** Datum des Alarms (ISO) an der Aktion „Heute nicht mehr erinnern“ – Mitternacht-Schutz. */
+    const val EXTRA_DATUM = "alarm_datum"
+    const val EXTRA_NOTIF = "notif_id"
     const val EXTRA_TYP = "typ"
     const val EXTRA_OEFFNEN = "oeffne_bestaetigen"
     const val NOTIF_HAUPT = 1
@@ -142,6 +148,8 @@ object Erinnerung {
         val heute = LocalDate.now()
         val erledigt = stand.eintraege.any { it.datum == heute }
         if (erledigt && typ != "TEST") return
+        // „Heute nicht mehr erinnern“ gilt für VORAB, HAUPT und SPAETER, nicht für die Test-Erinnerung
+        if (HeuteNicht.aktiv(stand.einst.ausgesetztAm, heute) && typ != "TEST") return
         val text = benachrichtigungText(stand)
         val oeffentlich = NotificationCompat.Builder(ctx, KANAL)
             .setSmallIcon(R.drawable.ic_benachrichtigung)
@@ -161,6 +169,7 @@ object Erinnerung {
                 b.setContentTitle("In ${Einstellungen.VORAB_MINUTEN} Minuten: Injektion")
                     .setContentIntent(appOeffnen(ctx, false, 21))
                     .addAction(0, "Verstanden", aktion(ctx, AKTION_VERSTANDEN, 31))
+                    .addAction(0, HEUTE_NICHT_TEXT, heuteNichtAktion(ctx, heute, NOTIF_VORAB, 33))
                 nm.notify(NOTIF_VORAB, b.build())
             } else {
                 val titel = Texte.erinnerungTitel(stand.einst)
@@ -168,6 +177,9 @@ object Erinnerung {
                     .setContentIntent(appOeffnen(ctx, false, 22))
                     .addAction(0, "Gespritzt", appOeffnen(ctx, true, 23))
                     .addAction(0, "In 30 Min. erinnern", aktion(ctx, AKTION_SPAETER, 32))
+                    // Test-Erinnerung ohne Datum → Aktion schließt nur die Benachrichtigung
+                    .addAction(0, HEUTE_NICHT_TEXT,
+                        if (typ == "TEST") heuteNichtAktion(ctx, null, NOTIF_HAUPT, 35) else heuteNichtAktion(ctx, heute, NOTIF_HAUPT, 34))
                 nm.cancel(NOTIF_VORAB)
                 nm.notify(NOTIF_HAUPT, b.build())
             }
@@ -188,6 +200,33 @@ object Erinnerung {
             ctx, rc, Intent(ctx, AktionEmpfaenger::class.java).setAction(action),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+
+    private fun heuteNichtAktion(ctx: Context, datum: LocalDate?, notif: Int, rc: Int): PendingIntent =
+        PendingIntent.getBroadcast(
+            ctx, rc,
+            Intent(ctx, AktionEmpfaenger::class.java).setAction(AKTION_HEUTE_NICHT)
+                .putExtra(EXTRA_DATUM, datum?.toString()).putExtra(EXTRA_NOTIF, notif),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+    /**
+     * „Heute nicht mehr erinnern“ (Benachrichtigung oder Heute-Karte). Setzt den Tag nur, wenn [alarmDatum] heute ist
+     * und heute fällig/überfällig ohne Eintrag ist; dann VORAB/HAUPT/SPAETER löschen, Benachrichtigungen schließen,
+     * neu planen. Liefert true, wenn gesetzt wurde.
+     */
+    suspend fun heuteNicht(ctx: Context, alarmDatum: LocalDate?): Boolean {
+        val repo = Repository(ctx)
+        val stand = repo.jetzt()
+        val heute = LocalDate.now()
+        val status = Rhythmus.status(stand.eintraege, stand.einst.anker, heute, stand.tage)
+        if (!HeuteNicht.setzenErlaubt(alarmDatum, heute, status)) return false
+        repo.setzeAusgesetzt(heute)
+        ctx.getSystemService(AlarmManager::class.java).cancel(alarmIntent(ctx, "SPAETER", RC_SPAETER))
+        NotificationManagerCompat.from(ctx).cancel(NOTIF_HAUPT)
+        NotificationManagerCompat.from(ctx).cancel(NOTIF_VORAB)
+        planen(ctx, repo.jetzt())
+        return true
+    }
 
     // ---------- Status für die Ampel auf „Heute“ ----------
     enum class Stufe { OK, WARNUNG, FEHLER }
@@ -249,13 +288,27 @@ class AlarmEmpfaenger : BroadcastReceiver() {
     }
 }
 
-/** Aktionen aus der Benachrichtigung: „In 30 Min. erinnern“, „Verstanden“. */
+/** Aktionen aus der Benachrichtigung: „In 30 Min. erinnern“, „Verstanden“, „Heute nicht mehr erinnern“. */
 class AktionEmpfaenger : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val nm = NotificationManagerCompat.from(context)
         when (intent.action) {
             Erinnerung.AKTION_SPAETER -> { nm.cancel(Erinnerung.NOTIF_HAUPT); Erinnerung.spaeter(context) }
             Erinnerung.AKTION_VERSTANDEN -> nm.cancel(Erinnerung.NOTIF_VORAB)
+            Erinnerung.AKTION_HEUTE_NICHT -> {
+                val datum = intent.getStringExtra(Erinnerung.EXTRA_DATUM)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                val notif = intent.getIntExtra(Erinnerung.EXTRA_NOTIF, Erinnerung.NOTIF_HAUPT)
+                val app = context.applicationContext
+                val warten = goAsync()
+                CoroutineScope(Dispatchers.Default).launch {
+                    try {
+                        // Nicht gesetzt (Test, Vortag, nicht fällig): nur diese Benachrichtigung schließen
+                        if (!Erinnerung.heuteNicht(app, datum)) nm.cancel(notif)
+                    } finally {
+                        warten.finish()
+                    }
+                }
+            }
         }
     }
 }

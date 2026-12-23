@@ -44,6 +44,8 @@ data class Einstellungen(
     val vorschlagAn: Boolean = true,
     val reihenfolge: List<String> = Bereiche.IDS,
     val packungsgroessen: List<Int> = emptyList(),
+    // ab 0.2.1: „Heute nicht mehr erinnern“ – wirkt nur, wenn das Datum heute ist; nie im Export
+    val ausgesetztAm: LocalDate? = null,
     // Stufe 2: WebDAV-Sicherung (Passwort nur verschlüsselt, nie im Export)
     val webdavUrl: String = "",
     val webdavBenutzer: String = "",

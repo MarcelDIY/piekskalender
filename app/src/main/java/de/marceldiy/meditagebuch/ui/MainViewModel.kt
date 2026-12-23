@@ -7,6 +7,7 @@ import de.marceldiy.meditagebuch.data.Datenstand
 import de.marceldiy.meditagebuch.data.Repository
 import de.marceldiy.meditagebuch.domain.Bereiche
 import de.marceldiy.meditagebuch.domain.Eintrag
+import de.marceldiy.meditagebuch.domain.HeuteNicht
 import de.marceldiy.meditagebuch.domain.Nachtragen
 import de.marceldiy.meditagebuch.domain.Rhythmus
 import de.marceldiy.meditagebuch.domain.Rotation
@@ -83,6 +84,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val zeit = if (datum == LocalDate.now()) LocalTime.now().withSecond(0).withNano(0) else stand.value.einst.uhrzeit
         val e = Eintrag(0, datum, zeit, bereich, stelle, reaktion, notiz.trim())
         val id = repo.eintragNeu(e)
+        ausgesetztAufheben(datum)
         sicherungEinplanen()
         melden("Eingetragen: ${Bereiche.von(bereich).kurz}, Stelle ${stelle + 1}") {
             viewModelScope.launch { repo.eintragLoeschen(id); melden("Eintrag zurückgenommen") }
@@ -92,6 +94,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun aendern(e: Eintrag) = viewModelScope.launch {
         if (!Nachtragen.datumErlaubt(e.datum, LocalDate.now())) { melden(ZUKUNFT_TEXT); return@launch }
         repo.eintragAendern(e)
+        ausgesetztAufheben(e.datum)
         sicherungEinplanen()
         melden("Eintrag vom ${kurzDatum(e.datum)} gespeichert")
     }
@@ -101,6 +104,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         sicherungEinplanen()
         melden("Eintrag vom ${kurzDatum(e.datum)} gelöscht") { viewModelScope.launch { repo.eintragWiederherstellen(e) } }
     }
+
+    /** Eintrag für heute → „Heute nicht mehr erinnern“ erledigt sich, Schlüssel löschen. */
+    private suspend fun ausgesetztAufheben(eintragDatum: LocalDate) {
+        if (HeuteNicht.nachEintragLoeschen(stand.value.einst.ausgesetztAm, eintragDatum, LocalDate.now())) repo.loescheAusgesetzt()
+    }
+
+    // ---------- Heute nicht mehr erinnern ----------
+    /** Knopf auf der Heute-Karte; [kartenDatum] = angezeigter Tag (Mitternacht-Schutz wie bei der Benachrichtigung). */
+    fun heuteNichtErinnern(kartenDatum: LocalDate) = viewModelScope.launch {
+        if (!Erinnerung.heuteNicht(getApplication(), kartenDatum)) auffrischen()
+    }
+
+    /** Rückgängig am selben Tag: Schlüssel löschen; die Neuplanung läuft über den Datenstand (Uhrzeit vorbei → morgen). */
+    fun heuteNichtZurueck() = viewModelScope.launch { repo.loescheAusgesetzt() }
 
     /** Reaktion am zuletzt genutzten Eintrag einer Stelle setzen (Bereich-Sheet). */
     fun reaktionSetzen(e: Eintrag, reaktion: String?) = viewModelScope.launch { repo.eintragAendern(e.copy(reaktion = reaktion)) }

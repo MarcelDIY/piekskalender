@@ -113,7 +113,7 @@ Das ausführliche Handbuch steht in [docs/handbuch.md](docs/handbuch.md).
 
 **Kann ich den Rhythmus ändern?** Ja, in den Einstellungen unter „Rhythmus“, von jeden Tag bis alle 14 Tage.
 
-**Was, wenn ich heute nicht spritze?** Trag nichts ein und wisch die Erinnerung weg. Sie kommt morgen zur gleichen Uhrzeit wieder, der nächste Termin rechnet ab dem Tag, an dem du einträgst. Mehr dazu im [Handbuch](docs/handbuch.md#4-erinnerungen).
+**Was, wenn ich heute nicht spritze?** Trag nichts ein und wisch die Erinnerung weg, oder tipp ab Version 0.2.1 auf „Heute nicht mehr erinnern“. Dann kommt heute keine Erinnerung mehr. Morgen kommt sie zur gleichen Uhrzeit wieder, der nächste Termin rechnet ab dem Tag, an dem du einträgst. Mehr dazu im [Handbuch](docs/handbuch.md#4-erinnerungen).
 
 **Was passiert mit meinen Daten, wenn ich die App lösche?** Sie sind dann weg. Vorher kannst du PDF, CSV oder JSON exportieren. Zurück in die App einlesen geht bisher nicht.
 

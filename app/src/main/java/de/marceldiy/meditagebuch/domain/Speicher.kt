@@ -33,6 +33,8 @@ object Speicher {
     const val VORSCHLAG = "vorschlag_an"
     const val REIHENFOLGE = "reihenfolge"
     const val PACKUNGEN = "packungsgroessen"
+    // ab 0.2.1
+    const val AUSGESETZT = "ausgesetzt_am"
 
     /** Schnellwahl der Packungsgrößen, wie sie bis 0.1.x fest eingebaut war – Vorbelegung für bestehende Installationen. */
     val PACKUNGEN_BISHER = listOf(14, 42)
@@ -66,6 +68,8 @@ object Speicher {
             // Fehlt der Schlüssel: bestehende Installation (Einrichtung fertig) → bisherige 14/42, neue → keine
             packungsgroessen = text(PACKUNGEN)?.let { Vorrat.groessenAusText(it) ?: emptyList() }
                 ?: if (fertig) PACKUNGEN_BISHER else emptyList(),
+            // Fehlt oder ungültig → null (keine Wirkung)
+            ausgesetztAm = text(AUSGESETZT)?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
         )
     }
 

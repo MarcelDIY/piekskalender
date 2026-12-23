@@ -25,7 +25,7 @@ Im Zertifikat steht als Name noch der frühere Arbeitsname „Medi-Tagebuch“. 
 Mit `apksigner` aus den Android Build-Tools:
 
 ```
-apksigner verify --print-certs piekskalender-0.2.0.apk
+apksigner verify --print-certs piekskalender-0.2.1.apk
 ```
 
 In der Ausgabe muss die Zeile `certificate SHA-256 digest:` genau den Fingerabdruck von oben zeigen.
@@ -39,7 +39,7 @@ Die App [AppVerifier](https://github.com/soupslurpr/AppVerifier) zeigt Paketname
 Zu jedem Release gehört eine Datei mit der Endung `.sha256`. Sie enthält die SHA-256-Prüfsumme der APK-Datei. Die Prüfsumme steht auch in den Release-Notizen.
 
 ```
-sha256sum -c piekskalender-0.2.0.apk.sha256
+sha256sum -c piekskalender-0.2.1.apk.sha256
 ```
 
 Die Ausgabe muss `OK` lauten. Die Prüfsumme zeigt, dass die Datei vollständig heruntergeladen wurde. Dass sie aus diesem Projekt stammt, zeigt erst der Fingerabdruck des Zertifikats.

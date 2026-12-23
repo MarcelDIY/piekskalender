@@ -14,7 +14,7 @@ body:
     attributes:
       label: App-Version
       description: Steht in den Einstellungen ganz unten.
-      placeholder: "0.2.0"
+      placeholder: "0.2.1"
     validations:
       required: true
   - type: input
